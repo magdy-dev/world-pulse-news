@@ -14,6 +14,7 @@ const I18N = {
     top: 'TOP STORY', source: 'SOURCE', translated: 'Auto-translated',
     footer_note: 'From BBC, CNN, NYT, Guardian, Al Jazeera, TASS, RT, UN and more. Translations are automatic.',
     auto_on: 'Auto-update is on', refresh: 'Refresh now',
+    theme_light: 'Switch to light theme', theme_dark: 'Switch to dark theme',
     just: 'just now', min: 'm ago', hour: 'h ago', day: 'd ago',
     cat: { world: 'WORLD', war: 'CONFLICT', economy: 'ECONOMY', tech: 'TECH', politics: 'POLITICS', climate: 'CLIMATE', society: 'SOCIETY' }
   },
@@ -30,6 +31,7 @@ const I18N = {
     top: 'ГЛАВНАЯ ТЕМА', source: 'ИСТОЧНИК', translated: 'Автоперевод',
     footer_note: 'BBC, CNN, NYT, Guardian, Al Jazeera, ТАСС, RT, ООН и другие. Перевод автоматический.',
     auto_on: 'Автообновление включено', refresh: 'Обновить сейчас',
+    theme_light: 'Переключить на светлую тему', theme_dark: 'Переключить на тёмную тему',
     just: 'только что', min: 'мин назад', hour: 'ч назад', day: 'дн назад',
     cat: { world: 'МИР', war: 'КОНФЛИКТ', economy: 'ЭКОНОМИКА', tech: 'ТЕХНОЛОГИИ', politics: 'ПОЛИТИКА', climate: 'КЛИМАТ', society: 'ОБЩЕСТВО' }
   },
@@ -46,6 +48,7 @@ const I18N = {
     top: 'الخبر الرئيسي', source: 'المصدر', translated: 'ترجمة آلية',
     footer_note: 'من بي بي سي وسي إن إن ونيويورك تايمز والجزيرة وروسيا اليوم والأمم المتحدة وغيرها. الترجمة آلية.',
     auto_on: 'التحديث التلقائي مفعّل', refresh: 'تحديث الآن',
+    theme_light: 'التبديل إلى الوضع الفاتح', theme_dark: 'التبديل إلى الوضع الداكن',
     just: 'الآن', min: 'د مضت', hour: 'س مضت', day: 'ي مضت',
     cat: { world: 'العالم', war: 'صراع', economy: 'اقتصاد', tech: 'تقنية', politics: 'سياسة', climate: 'مناخ', society: 'مجتمع' }
   }
@@ -58,6 +61,8 @@ let currentSort = 'score';
 let searchTerm = '';
 let articles = [];
 let lastUpdated = '';
+let theme = localStorage.getItem('wp-theme') || 'dark';
+let relativeFormatter = null;
 
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
@@ -68,11 +73,29 @@ const safeImage = (url) => (/^https?:\/\//i.test(url || '') || /^data\/images\//
 const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
 const titleOf = (a) => (lang === 'ru' && a.title_ru) || (lang === 'ar' && a.title_ar) || a.title;
 
+const SUN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"></path></svg>';
+const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>';
+
+function applyTheme(next) {
+  theme = next;
+  localStorage.setItem('wp-theme', next);
+  document.documentElement.dataset.theme = next;
+  const btn = $('#theme-toggle');
+  if (btn) {
+    btn.innerHTML = next === 'light' ? SUN_ICON : MOON_ICON;
+    const label = t(next === 'light' ? 'theme_dark' : 'theme_light');
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+}
+
 function setLang(next) {
   lang = next;
   localStorage.setItem('wp-lang', next);
   document.documentElement.lang = next;
   document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+  relativeFormatter = null;
+  applyTheme(theme);
   document.title = `${t('brand')} — ${t('brand_sub')}`;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -89,17 +112,29 @@ function relativeTime(iso) {
   if (!iso) return '—';
   const diff = (Date.now() - new Date(iso).getTime()) / 60000;
   if (!isFinite(diff)) return '—';
+  if (!relativeFormatter) {
+    try { relativeFormatter = new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' }); }
+    catch (err) { relativeFormatter = null; }
+  }
+  if (relativeFormatter) {
+    if (diff < 1) return relativeFormatter.format(0, 'minute');
+    if (diff < 60) return relativeFormatter.format(-Math.floor(diff), 'minute');
+    if (diff < 1440) return relativeFormatter.format(-Math.floor(diff / 60), 'hour');
+    return relativeFormatter.format(-Math.floor(diff / 1440), 'day');
+  }
   if (diff < 1) return t('just');
   if (diff < 60) return `${Math.floor(diff)} ${t('min')}`;
   if (diff < 1440) return `${Math.floor(diff / 60)} ${t('hour')}`;
   return `${Math.floor(diff / 1440)} ${t('day')}`;
 }
 
+function clockLocale() {
+  return lang === 'ru' ? 'ru-RU' : lang === 'ar' ? 'ar-EG-u-ca-gregory' : 'en-GB';
+}
+
 function formatClock(iso) {
   if (!iso) return '--:--';
-  return new Date(iso).toLocaleTimeString(lang === 'ru' ? 'ru-RU' : lang === 'ar' ? 'ar-SA' : 'en-GB', {
-    hour: '2-digit', minute: '2-digit'
-  });
+  return new Date(iso).toLocaleTimeString(clockLocale(), { hour: '2-digit', minute: '2-digit' });
 }
 
 function visibleArticles() {
@@ -216,12 +251,13 @@ async function loadNews(force = false) {
 
 function init() {
   document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+  $('#theme-toggle').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
   $('#search').addEventListener('input', (event) => { searchTerm = event.target.value; renderCards(); });
   $('#sort').addEventListener('change', (event) => { currentSort = event.target.value; renderCards(); });
   $('#refresh').addEventListener('click', () => loadNews(true));
 
   setInterval(() => {
-    $('#clock').textContent = new Date().toLocaleTimeString(lang === 'ru' ? 'ru-RU' : lang === 'ar' ? 'ar-SA' : 'en-GB');
+    $('#clock').textContent = new Date().toLocaleTimeString(clockLocale());
   }, 1000);
 
   // Re-check every minute; the page only re-renders when the file changed.

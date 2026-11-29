@@ -52,13 +52,13 @@ restart the PC (nothing is installed system-wide).
 
 ## Sources (free, no key, no Google)
 
-- **Direct publisher RSS**: BBC (EN/AR), CNN, New York Times, Guardian,
-  Al Jazeera, NPR, France 24, CNBC, ScienceDaily, TASS, RT Russian,
+- **Direct publisher RSS**: BBC (EN/AR), CNN (EN/AR), New York Times, Guardian,
+  Al Jazeera, NPR, France 24 (EN/AR), CNBC, ScienceDaily, TASS, RT Russian,
   Kommersant, UN News Arabic. English, Russian and Arabic feeds.
-- **MyMemory** — free translation of top headlines, cached in SQLite.
-  Its free daily quota is small, so up to 40 headlines per run are translated.
-  Translations are cached and continue automatically on later runs / next day;
-  native Russian and Arabic feeds supply the rest.
+- **MyMemory** — free translation of headlines, cached in SQLite. Headlines are
+  sent in small batches so all 60 stories can appear in EN, RU and AR.
+  Native Arabic and Russian titles are kept as-is. If the free daily quota is
+  reached, cached translations are used and the rest resume on later runs.
 - **Images are downloaded into `data/images/`** — photos load locally and
   do not depend on a publisher's hotlink rules. Stories without a feed photo
   get a local category artwork card instead of a broken image.
@@ -73,8 +73,8 @@ Edit `fetch_news.py` top constants, or set environment variables before running:
 | --- | --- | --- |
 | `NEWS_FETCH_MINUTES` | 10 | how often to check for news |
 | `NEWS_MAX_ARTICLES` | 60 | articles kept on the site |
-| `NEWS_TRANSLATE_COUNT` | 40 | top stories translated to the other two languages |
-| `NEWS_IMAGE_COUNT` | 12 | top stories that get a preview image |
+| `NEWS_TRANSLATE_COUNT` | 40 | new translations per language pair per run (cached ones are free) |
+| `NEWS_IMAGE_COUNT` | 20 | top stories that get a preview image |
 
 Example (in Command Prompt):
 

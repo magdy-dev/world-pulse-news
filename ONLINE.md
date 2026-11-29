@@ -14,6 +14,7 @@ Both are free. Your computer can be off.
   Verified with a manual run: completed successfully in 31 seconds.
   Updates are committed by `github-actions[bot]`.
 - Tested live: 60 stories, 12 sources, 61 images loaded, 0 browser errors.
+- Language coverage: 60/60 headlines in EN, RU and AR; RTL and light theme work.
 
 ## Cost and limits
 
@@ -24,9 +25,10 @@ Both are free. Your computer can be off.
   Schedules can be delayed a few minutes when GitHub is busy.
 - In a public repo, scheduled workflows pause after 60 days of no activity.
   Our own news commits count as activity, so this stays active.
-- MyMemory translation uses GitHub's shared IP. If its free quota is exhausted,
-  some headlines stay in their original language. Cached and native RU/AR
-  headlines fill in on later runs.
+- MyMemory translation uses GitHub's shared IP. Headlines are translated in
+  batches, so all 60 stories get EN/RU/AR titles (verified). If the free quota
+  is exhausted on a run, cached and native headlines are used and the rest
+  fill in on later runs.
 
 ## How it works
 

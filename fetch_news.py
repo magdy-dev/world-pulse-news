@@ -58,6 +58,8 @@ FEEDS = [
     ("RT Russian",     "https://russian.rt.com/rss/news",                    "ru", "world"),
     ("Kommersant",     "https://www.kommersant.ru/RSS/news.xml",             "ru", "economy"),
     ("BBC Arabic",     "https://feeds.bbci.co.uk/arabic/rss.xml",            "ar", "world"),
+    ("CNN Arabic",     "https://arabic.cnn.com/rss",                         "ar", "world"),
+    ("France 24 AR",   "https://www.france24.com/ar/rss",                    "ar", "world"),
     ("UN News Arabic", "https://news.un.org/feed/subscribe/ar/news/all/rss.xml", "ar", "world"),
 ]
 
@@ -228,44 +230,85 @@ def db():
     return conn
 
 
-def translate(text, source_lang, target_lang, conn, quota_done):
-    """MyMemory only. Returns '' when quota is exhausted or on error."""
-    text = (text or "").strip()
+BATCH_SEP = " ||| "
+
+
+def cached_translation(text, source_lang, target_lang, conn):
+    row = conn.execute("SELECT result FROM t WHERE txt=? AND sl=? AND tl=?", (text, source_lang, target_lang)).fetchone()
+    return row[0] if row and row[0] else ""
+
+
+def translate_batch(texts, source_lang, target_lang, conn, quota_done, limit=None):
+    """Translate several headlines in one MyMemory request (saves free quota).
+
+    MyMemory keeps the ' ||| ' separator, so we can split the answer back into
+    individual headlines. Results are cached in SQLite.
+    """
+    if not texts or source_lang == target_lang or quota_done[0]:
+        return {}
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    if not text or source_lang == target_lang or len(text) > 450 or quota_done[0]:
-        return ""
     if conn.execute("SELECT done FROM quota WHERE day=?", (today,)).fetchone():
         quota_done[0] = True
-        return ""
-    row = conn.execute("SELECT result FROM t WHERE txt=? AND sl=? AND tl=?", (text, source_lang, target_lang)).fetchone()
-    if row and row[0]:
-        return row[0]
+        return {}
 
-    result = ""
-    try:
-        url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({
-            "q": text, "langpair": f"{source_lang}|{target_lang}",
-        })
-        payload = json.loads(get_text(url, timeout=12))
-        status = payload.get("responseStatus")
-        details = str(payload.get("responseDetails", "")).lower()
-        if payload.get("quotaFinished") or status == 403 or "quota" in details:
-            quota_done[0] = True
-            conn.execute("INSERT OR REPLACE INTO quota VALUES (?,1)", (today,))
+    results = {}
+    todo = []
+    for text in texts:
+        text = (text or "").strip()
+        if not text or len(text) > 400:
+            continue
+        cached = cached_translation(text, source_lang, target_lang, conn)
+        if cached:
+            results[text] = cached
+        else:
+            todo.append(text)
+
+    if limit is not None:  # only NEW translations count toward the per-run limit
+        todo = todo[:limit]
+
+    batches = []
+    current, size = [], 0
+    for text in todo:
+        extra = len(text) + len(BATCH_SEP)
+        if current and size + extra > 420:
+            batches.append(current)
+            current, size = [], 0
+        current.append(text)
+        size += extra
+    if current:
+        batches.append(current)
+
+    for batch in batches:
+        try:
+            url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({
+                "q": BATCH_SEP.join(batch), "langpair": f"{source_lang}|{target_lang}",
+            })
+            payload = json.loads(get_text(url, timeout=20))
+            status = payload.get("responseStatus")
+            details = str(payload.get("responseDetails", "")).lower()
+            if payload.get("quotaFinished") or status == 403 or "quota" in details:
+                quota_done[0] = True
+                conn.execute("INSERT OR REPLACE INTO quota VALUES (?,1)", (today,))
+                conn.commit()
+                log("  MyMemory daily quota reached — resuming tomorrow with cache.")
+                break
+            if status != 200:
+                continue
+            translated = clean(payload.get("responseData", {}).get("translatedText", ""))
+            parts = [clean(part) for part in translated.split(BATCH_SEP)]
+            if len(parts) != len(batch):
+                log(f"  batch split mismatch ({source_lang}->{target_lang}): {len(parts)}/{len(batch)}")
+                continue
+            for source, target in zip(batch, parts):
+                if target and target.lower() != source.lower():
+                    results[source] = target
+                    conn.execute("INSERT OR REPLACE INTO t VALUES (?,?,?,?,?)",
+                                 (source, source_lang, target_lang, target, int(time.time())))
             conn.commit()
-            log("  MyMemory daily quota reached — resuming tomorrow with cache.")
-            return ""
-        if status == 200:
-            result = clean(payload.get("responseData", {}).get("translatedText", ""))
-            if result.lower() == text.lower():
-                result = ""  # no real translation
-    except Exception as exc:
-        log(f"  translation error ({source_lang}->{target_lang}): {str(exc)[:100]}")
-    if result:  # never cache an empty/failed result
-        conn.execute("INSERT OR REPLACE INTO t VALUES (?,?,?,?,?)", (text, source_lang, target_lang, result, int(time.time())))
-        conn.commit()
-    time.sleep(0.25)
-    return result
+        except Exception as exc:
+            log(f"  translation error ({source_lang}->{target_lang}): {str(exc)[:100]}")
+        time.sleep(0.3)
+    return results
 
 
 def save_image(article_id, url):
@@ -397,21 +440,26 @@ def main():
     for index, article in enumerate(articles):
         article["id"] = hashlib.md5(article["url"].encode("utf-8")).hexdigest()[:12]
 
-    # Free translation: only the top stories; everything is cached afterwards.
+    # Free translation: batch headlines so every story can appear in EN/RU/AR.
+    # Native titles are kept as-is; only missing languages are requested.
     quota_done = [False]
     translated = 0
+    by_pair = {}
     for article in articles:
-        if translated >= TRANSLATE_COUNT or quota_done[0]:
-            break
         src = article["language"]
-        targets = [x for x in ("en", "ru", "ar") if x != src and not article[f"title_{x}"]]
-        # For non-English stories only translate into English (saves free quota).
-        if src != "en":
-            targets = ["en"] if not article["title_en"] else []
-        for target in targets:
-            done = translate(article["title"], src, target, conn, quota_done)
-            if done:
-                article[f"title_{target}"] = done
+        for target in ("en", "ru", "ar"):
+            if target == src or article[f"title_{target}"]:
+                continue
+            text = article["title"]
+            if 15 <= len(text) <= 400:
+                by_pair.setdefault((src, target), []).append(text)
+    for (src, target), texts in by_pair.items():
+        if quota_done[0]:
+            break
+        mapping = translate_batch(texts, src, target, conn, quota_done, limit=TRANSLATE_COUNT)
+        for article in articles:
+            if article["language"] == src and article["title"] in mapping and not article[f"title_{target}"]:
+                article[f"title_{target}"] = mapping[article["title"]]
                 translated += 1
 
     # Download images locally so photos work every time, even offline.
