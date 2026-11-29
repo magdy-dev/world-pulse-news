@@ -15,8 +15,9 @@ Both are free. Your computer can be off.
   Updates are committed by `github-actions[bot]`.
 - Tested live: 60 stories, 12 sources, 61 images loaded, 0 browser errors.
 - Language coverage: 60/60 headlines in EN, RU and AR; RTL and light theme work.
-- `index.html` loads `app.js?v=2` and `data/news.js?v=2`. Bump that number when
-  changing front-end code so browsers pick it up without a manual cache clear.
+- `index.html` loads `style.css?v=3`, `app.js?v=3` and `data/news.js?v=3`.
+  Bump that number when changing front-end code so browsers pick it up without
+  a manual cache clear.
 
 ## Cost and limits
 
