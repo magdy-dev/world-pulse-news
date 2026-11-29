@@ -1,10 +1,16 @@
 # World Pulse — self-updating news site
 
-A local news website that checks important world news by itself and shows it in
+A news website that checks important world news by itself and shows it in
 **English, Russian and Arabic** (Arabic layout is right-to-left). No API keys,
 no paid services, no clicking.
 
-## Start it (one time)
+**Live 24/7 (free):** https://magdy-dev.github.io/world-pulse-news/
+It updates on GitHub every 10 minutes, even when your computer is off.
+See `ONLINE.md` for details.
+
+The steps below are only for running an extra copy on your own computer.
+
+## Start it locally (optional)
 
 Double-click **`start_news.bat`**.
 

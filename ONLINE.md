@@ -1,80 +1,81 @@
-# Put World Pulse online 24/7 (free)
+# World Pulse is online 24/7 (free)
 
-The site runs on **GitHub Pages** and updates itself with **GitHub Actions**.
+**Live site:** https://magdy-dev.github.io/world-pulse-news/
+**Source repo:** https://github.com/magdy-dev/world-pulse-news (public)
+
+The site runs on GitHub Pages and updates itself with GitHub Actions.
 Both are free. Your computer can be off.
+
+## Status
+
+- Repository: public, default branch `main`.
+- GitHub Pages: enabled from `main` / root, status `built`.
+- Update workflow: `Update world news`, every 10 minutes.
+  Verified with a manual run: completed successfully in 31 seconds.
+  Updates are committed by `github-actions[bot]`.
+- Tested live: 60 stories, 12 sources, 61 images loaded, 0 browser errors.
 
 ## Cost and limits
 
 - GitHub Pages: free for a public repository.
-- GitHub Actions: free tier includes far more than ~4,300 short runs/month.
-  This workflow uses about 10 minutes of run time per day.
-- GitHub allows scheduled workflows at most **once every 5 minutes**. We use
-  10 minutes. Schedules can be delayed a few minutes when GitHub is busy.
+- GitHub Actions free tier: far more than ~4,300 short runs/month. This workflow
+  uses about 10 minutes of run time per day.
+- GitHub allows scheduled workflows at most **once every 5 minutes**. We use 10.
+  Schedules can be delayed a few minutes when GitHub is busy.
 - In a public repo, scheduled workflows pause after 60 days of no activity.
   Our own news commits count as activity, so this stays active.
+- MyMemory translation uses GitHub's shared IP. If its free quota is exhausted,
+  some headlines stay in their original language. Cached and native RU/AR
+  headlines fill in on later runs.
 
-## One-time setup (about 5 minutes)
-
-### Option A — automatic script
-
-1. Double-click **`online_setup.bat`**. The free GitHub CLI is already
-   included in `tools/gh.exe` — nothing to install.
-2. `gh auth login` opens in the browser. Sign in to GitHub.
-4. The script creates a public repo named `world-pulse-news`, pushes the site,
-   and opens the Pages settings page.
-5. In the browser choose:
-   **Settings → Pages → Build and deployment → Source → Deploy from a branch →
-   main / root → Save**.
-6. After 1–2 minutes your site is at:
-   `https://YOUR_GITHUB_NAME.github.io/world-pulse-news/`
-
-### Option B — by hand
-
-```bat
-winget install --id GitHub.cli --source winget
-gh auth login
-cd "C:\Users\marko\OneDrive\Documents\Default Project\news-site"
-git init -b main
-git add .
-git commit -m "Initial World Pulse site"
-gh repo create world-pulse-news --public --source=. --remote=origin --push
-```
-
-Then do step 5 above.
-
-## What happens after that
+## How it works
 
 - `.github/workflows/update-news.yml` runs every 10 minutes.
 - It runs `fetch_news.py`, then commits `data/news.json`, `data/news.js`,
   `data/images/` and `data/translations.db`.
 - GitHub Pages publishes the updated files automatically.
 - The page in your browser refreshes itself every minute.
-- If the free translation service is busy on GitHub's shared IP, some headlines
-  stay in their original language. The site still works; cached and native
-  RU/AR headlines fill in over time.
 
 ## Useful commands
 
+Run these inside `news-site` using `tools\gh.exe` (included, no install needed):
+
 ```bat
-gh repo view --web                       :: open the repo
-gh run list --workflow="Update world news"  :: check update runs
-gh run watch                             :: watch the latest run
+tools\gh.exe repo view --web
+tools\gh.exe run list --workflow="Update world news"
+tools\gh.exe run watch
+```
+
+To trigger an update right now:
+
+```bat
+tools\gh.exe workflow run update-news.yml
 ```
 
 ## Privacy
 
-Use a **public** repo (free Pages). It contains only the site, news headlines,
-downloaded news images and a translation cache. No personal data, no PINs, no
-customer data. The git author is a generic bot name.
+The public repo contains only the site, news headlines, downloaded news images
+and a translation cache. No personal data, no PINs, no customer data.
+The git author is a generic bot name.
 
 ## Change the update speed
 
 Edit the `cron` line in `.github/workflows/update-news.yml`.
-Example `*/5 * * * *` = every 5 minutes (GitHub's minimum).
-Then commit and push:
+Example `*/5 * * * *` = every 5 minutes (GitHub's minimum). Then:
 
 ```bat
 git add .github/workflows/update-news.yml
 git commit -m "Faster news updates"
 git push
 ```
+
+## One-time setup notes (already done)
+
+- GitHub CLI is the portable `tools/gh.exe` (winget install failed on this PC).
+- `gh auth login --web` authorized GitHub CLI with scopes
+  `gist, read:org, repo, workflow` (the `workflow` scope is required to push
+  the Actions workflow file).
+- `gh auth setup-git` connected local git to those credentials.
+- The Pages site was enabled with the GitHub API:
+  `gh api repos/magdy-dev/world-pulse-news/pages -X POST -f build_type=legacy
+  -f source[branch]=main -f source[path]=/`.
