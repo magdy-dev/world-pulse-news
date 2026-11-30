@@ -10,16 +10,18 @@ Both are free. Your computer can be off.
 
 - Repository: public, default branch `main`.
 - GitHub Pages: enabled from `main` / root, status `built`.
-  Build for commit `2220a3d` completed successfully; live HTTP check confirms
-  both `index.html` and `tech.html` serve the new `?v=6` assets.
+  Live checks after the v7 deploy confirm both `index.html` and
+  `tech.html` serve the `?v=7` assets.
 - Update workflow: `Update world news`, every 10 minutes.
   Verified with a manual run: completed successfully in 31 seconds.
   Updates are committed by `github-actions[bot]`.
 - Two live pages: `/` (world) and `/tech.html` (24 world technology stories).
 - Tested live: 60 stories, 12 sources, 61 images loaded, 0 browser errors.
-- Language coverage: 60/60 headlines in EN, RU and AR; RTL and light theme work.
-- Every card now has a one-line summary from the publisher's RSS description.
-- Pages load `style.css?v=6`, `app.js?v=6` and their data file with the same
+- Language coverage: 60/60 world headlines and 24/24 technology headlines in
+  EN, RU and AR. Tech summaries are 24/24 in RU and AR.
+- RTL, light/dark theme and cross-tab language sync all work.
+- Every card shows a one-line summary; publisher RSS text is used when available.
+- Pages load `style.css?v=7`, `app.js?v=7` and their data file with the same
   version tag. Bump that number when changing front-end code so browsers pick
   it up without a manual cache clear.
 

@@ -659,6 +659,20 @@ def main():
     tech_ranked = sorted(tech_best.values(),
                          key=lambda it: (score_article(it, source_counts), it["date"]), reverse=True)[:TECH_COUNT]
     tech_articles = []
+
+    # Headlines and descriptions change slightly between fetches. Keep the
+    # previous translation for the same story URL so RU/AR never flip back
+    # to English just because a feed edited a word or two.
+    prev_tech_by_url = {}
+    if os.path.exists(TECH_FILE):
+        try:
+            with open(TECH_FILE, encoding="utf-8") as f:
+                for old in json.load(f).get("articles", []):
+                    if old.get("url"):
+                        prev_tech_by_url[old["url"]] = old
+        except Exception:
+            prev_tech_by_url = {}
+
     for index, item in enumerate(tech_ranked):
         native = item["lang"]
         summary = item.get("summary", "")
@@ -690,10 +704,15 @@ def main():
             got = cached_translation(item["title"], native, target, conn)
             if got:
                 art[f"title_{target}"] = got
-            elif summary:
+            if summary:
                 got_summary = cached_translation(summary, native, target, conn)
                 if got_summary:
                     art[f"summary_{target}"] = got_summary
+        old = prev_tech_by_url.get(art["url"])
+        if old:
+            for key in ("title_ru", "title_ar", "summary_ru", "summary_ar"):
+                if not art.get(key) and old.get(key):
+                    art[key] = old[key]
         art["image"] = save_image(article_id, item["image_url"]) if index < TECH_IMAGES else ""
         if not art["image"]:
             art["image"] = "data/images/placeholder_tech.svg"

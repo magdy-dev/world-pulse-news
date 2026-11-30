@@ -298,6 +298,14 @@ function init() {
     document.body.classList.add('tech-page');
   }
   document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+
+  // Language/theme are saved in localStorage. Keep the other open tab in sync
+  // when you switch here, so checking World and Technology never looks stuck.
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'wp-lang' && event.newValue && event.newValue !== lang) setLang(event.newValue);
+    if (event.key === 'wp-theme' && event.newValue && event.newValue !== theme) applyTheme(event.newValue);
+  });
+
   $('#theme-toggle').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
   $('#search').addEventListener('input', (event) => { searchTerm = event.target.value; renderCards(); });
   $('#sort').addEventListener('change', (event) => { currentSort = event.target.value; renderCards(); });
@@ -309,7 +317,12 @@ function init() {
 
   // Re-check every minute; the page only re-renders when the file changed.
   setInterval(() => loadNews(true), 60_000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadNews(true); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    const savedLang = localStorage.getItem('wp-lang');
+    if (savedLang && savedLang !== lang) setLang(savedLang);
+    loadNews(true);
+  });
 
   setLang(lang);
   loadNews(true);
