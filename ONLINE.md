@@ -10,6 +10,8 @@ Both are free. Your computer can be off.
 
 - Repository: public, default branch `main`.
 - GitHub Pages: enabled from `main` / root, status `built`.
+  Build for commit `2220a3d` completed successfully; live HTTP check confirms
+  both `index.html` and `tech.html` serve the new `?v=6` assets.
 - Update workflow: `Update world news`, every 10 minutes.
   Verified with a manual run: completed successfully in 31 seconds.
   Updates are committed by `github-actions[bot]`.
