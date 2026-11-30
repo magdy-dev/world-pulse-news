@@ -29,7 +29,8 @@ restart the PC (nothing is installed system-wide).
 
 ## What it shows
 
-- Top story + live ticker + card grid.
+- Two pages: `index.html` (world news) and `tech.html` (dedicated technology page).
+- Top story + live ticker + card grid, each card with a one-line summary.
 - **Importance score** (0–100): breaking keywords, trusted sources, freshness,
   and how many outlets report the same story.
 - Filter by category, search, sort by importance or date.
@@ -41,12 +42,13 @@ restart the PC (nothing is installed system-wide).
 
 | File | Purpose |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | the site |
-| `fetch_news.py` | gets news + translations, writes `data/news.json` |
+| `index.html`, `tech.html`, `style.css`, `app.js` | the two pages and the site code |
+| `fetch_news.py` | gets news + translations, writes `data/news.json` and `data/tech.json` |
 | `auto_update.py` | loops forever |
 | `start_news.bat` | one-click launcher |
 | `data/news.json` | current news (what the site reads) |
-| `data/news.js` | same news for double-click opening (`file://`) |
+| `data/news.js`, `data/tech.js` | inline copies for double-click opening (`file://`) |
+| `data/tech.json` | dedicated world technology feed (24 stories) |
 | `data/translations.db` | translation cache (saves free quota) |
 | `data/fetch.log` | what happened during updates |
 
@@ -55,10 +57,12 @@ restart the PC (nothing is installed system-wide).
 - **Direct publisher RSS**: BBC (EN/AR), CNN (EN/AR), New York Times, Guardian,
   Al Jazeera, NPR, France 24 (EN/AR), CNBC, ScienceDaily, TASS, RT Russian,
   Kommersant, UN News Arabic. English, Russian and Arabic feeds.
-- **MyMemory** — free translation of headlines, cached in SQLite. Headlines are
-  sent in small batches so all 60 stories can appear in EN, RU and AR.
-  Native Arabic and Russian titles are kept as-is. If the free daily quota is
-  reached, cached translations are used and the rest resume on later runs.
+- **MyMemory** — free translation of headlines and one-line summaries, cached
+  in SQLite. Headlines are sent in small batches so all 60 stories can appear
+  in EN, RU and AR. Native Arabic and Russian titles are kept as-is.
+- When the free daily quota is reached, the script politely stops translating
+  and keeps the last fully translated stories, so cards never flip back to
+  English in the RU/AR layout. Normal translation resumes the next day.
 - **Images are downloaded into `data/images/`** — photos load locally and
   do not depend on a publisher's hotlink rules. Stories without a feed photo
   get a local category artwork card instead of a broken image.
@@ -74,6 +78,10 @@ Edit `fetch_news.py` top constants, or set environment variables before running:
 | `NEWS_FETCH_MINUTES` | 10 | how often to check for news |
 | `NEWS_MAX_ARTICLES` | 60 | articles kept on the site |
 | `NEWS_TRANSLATE_COUNT` | 40 | new translations per language pair per run (cached ones are free) |
+| `NEWS_SUMMARY_TRANSLATE_COUNT` | 12 | new summary translations per pair per run |
+| `NEWS_MIN_TECH` | 12 | minimum tech stories kept in the main feed |
+| `NEWS_TECH_COUNT` | 24 | stories on the technology page |
+| `NEWS_TECH_IMAGES` | 8 | tech stories that get a preview image |
 | `NEWS_IMAGE_COUNT` | 20 | top stories that get a preview image |
 
 Example (in Command Prompt):

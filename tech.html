@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Technology — World Pulse</title>
+  <meta name="description" content="All important technology news from around the world: AI, chips, space, cyber and science. Auto updated in English, Russian and Arabic.">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body data-page="tech">
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="World Pulse home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-text">
+          <strong data-i18n="brand">WORLD PULSE</strong>
+          <small data-i18n="brand_sub">the world, in one screen</small>
+        </span>
+      </a>
+
+      <nav class="page-nav" aria-label="Pages">
+        <a class="page-link" href="index.html" data-i18n="nav_world">World news</a>
+        <a class="page-link active" href="tech.html" data-i18n="nav_tech">Technology</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="status">
+          <span class="live-dot"></span>
+          <span data-i18n="live">LIVE</span>
+          <span class="status-sep">·</span>
+          <span id="clock">--:--:--</span>
+        </div>
+        <div class="top-controls">
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Breaking headlines">
+    <div class="wrap ticker-inner">
+      <span class="ticker-label"><span class="live-dot"></span> <span data-i18n="ticker">BREAKING</span></span>
+      <div class="ticker-view"><div class="ticker-track" id="ticker"></div></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="intro tech-intro">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">INDEPENDENT NEWS AGGREGATOR · AUTO UPDATED</p>
+        <h1 data-i18n="tech_hero">Technology,<br>as it happens.</h1>
+        <p class="intro-sub" data-i18n="tech_sub">Every important tech story from around the world — AI, chips, space, cyber and science. Updated automatically.</p>
+      </div>
+      <div class="intro-meta">
+        <div class="meta-card">
+          <span class="meta-label" data-i18n="stories">STORIES</span>
+          <strong id="stat-stories">—</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label" data-i18n="sources">SOURCES</span>
+          <strong id="stat-sources">—</strong>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label" data-i18n="last_update">LAST UPDATE</span>
+          <strong id="stat-updated">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="lead" class="lead hidden" aria-label="Top story"></section>
+
+    <section class="controls">
+      <div class="filters" id="filters"></div>
+      <div class="control-right">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <input type="search" id="search" data-i18n-ph="search" placeholder="Search headlines...">
+        </label>
+        <select id="sort" aria-label="Sort">
+          <option value="score" data-i18n="sort_importance">Most important</option>
+          <option value="date" data-i18n="sort_newest">Newest first</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="empty hidden" id="empty" data-i18n="no_results">Nothing found. Try another search.</div>
+  </main>
+
+  <footer class="footer wrap">
+    <div>
+      <strong data-i18n="brand">WORLD PULSE</strong>
+      <span data-i18n="footer_note">From BBC, CNN, NYT, Guardian, Al Jazeera, TASS, RT, UN and more. Translations are automatic.</span>
+    </div>
+    <div class="connect">
+      <span class="connect-label" data-i18n="connect">CONNECT WITH ME</span>
+      <span class="connect-links" id="connect-links"></span>
+    </div>
+    <div class="footer-right">
+      <span class="live-dot"></span> <span data-i18n="auto_on">Auto-update is on</span>
+      <span class="status-sep">·</span>
+      <button type="button" class="link-btn" id="refresh" data-i18n="refresh">Refresh now</button>
+    </div>
+  </footer>
+
+  <!-- Version tags make code updates show instantly instead of waiting for browser cache. -->
+  <script src="data/tech.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

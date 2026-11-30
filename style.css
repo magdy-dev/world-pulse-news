@@ -1,16 +1,16 @@
 /* No external font requests — works offline and never hits Google. */
 
 :root {
-  --bg: #080b12;
-  --panel: rgba(20, 27, 40, 0.72);
-  --panel-solid: #121925;
+  --bg: #070b14;
+  --panel: rgba(17, 26, 44, 0.72);
+  --panel-solid: #111a29;
   --panel-hover: rgba(26, 34, 49, 0.92);
   --line: rgba(255, 255, 255, 0.09);
   --text: #edf2f8;
   --text-soft: #c8d3e2;
   --muted: #8d9bb0;
   --accent: #ff6a3d;
-  --accent-2: #35d6c3;
+  --accent-2: #42cfd8;
   --accent-line: rgba(255, 106, 61, 0.42);
   --accent-border: rgba(255, 106, 61, 0.30);
   --tint: rgba(255, 106, 61, 0.06);
@@ -23,7 +23,7 @@
   --big-num: rgba(255, 255, 255, 0.07);
   --invert-text: #0b0e15;
   --glow-one: #ff5a2d;
-  --glow-two: #0d7fa0;
+  --glow-two: #127f9e;
   --glow-opacity: 0.32;
   --img-opacity: 0.78;
   --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
@@ -35,7 +35,7 @@
 
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #f3f6fb;
+  --bg: #f2f7fc;
   --panel: rgba(255, 255, 255, 0.82);
   --panel-solid: #ffffff;
   --panel-hover: rgba(255, 255, 255, 0.98);
@@ -44,7 +44,7 @@ html[data-theme="light"] {
   --text-soft: #35435a;
   --muted: #65748b;
   --accent: #d9522a;
-  --accent-2: #0c9484;
+  --accent-2: #0b8f9c;
   --accent-line: rgba(217, 82, 42, 0.35);
   --accent-border: rgba(217, 82, 42, 0.22);
   --tint: rgba(217, 82, 42, 0.055);
@@ -57,7 +57,7 @@ html[data-theme="light"] {
   --big-num: rgba(22, 34, 54, 0.07);
   --invert-text: #ffffff;
   --glow-one: #ffb08f;
-  --glow-two: #93ded4;
+  --glow-two: #9adce4;
   --glow-opacity: 0.28;
   --img-opacity: 0.92;
   --shadow: 0 18px 50px rgba(31, 45, 80, 0.10);
@@ -99,6 +99,10 @@ button { cursor: pointer; }
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+.page-nav { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 100px; background: var(--soft-bg); }
+.page-link { padding: 7px 13px; border-radius: 100px; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: 0.2s; }
+.page-link:hover { color: var(--text); }
+.page-link.active { background: var(--tint); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-border); }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { display: flex; align-items: flex-end; gap: 3px; height: 26px; }
 .brand-mark span { width: 5px; border-radius: 3px; background: var(--accent); animation: bars 1.5s ease-in-out infinite; }
@@ -196,8 +200,11 @@ h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03
 .cat-tag.tech { color: #6ab8ff; } .cat-tag.politics { color: #c89cff; }
 .cat-tag.climate { color: #4bdfa5; } .cat-tag.world { color: var(--accent-2); } .cat-tag.society { color: #ff9dc4; }
 .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-.card h3 { font-size: 16px; line-height: 1.42; letter-spacing: -0.01em; margin: 0 0 14px; font-weight: 700; flex: 1; }
+.original-chip { display: inline-block; margin: 0 7px 2px 0; padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; font: 700 8px var(--mono); letter-spacing: 0.08em; color: var(--muted); vertical-align: middle; }
+.card h3 { font-size: 16px; line-height: 1.42; letter-spacing: -0.01em; margin: 0 0 9px; font-weight: 700; }
 .card:hover h3 { color: var(--text); }
+.card-summary { font-size: 12px; line-height: 1.55; color: var(--muted); margin: 0 0 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+.lead-summary { color: var(--text-soft); font-size: 14px; margin: -4px 0 12px; line-height: 1.65; }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 500 10px var(--mono); color: var(--muted); }
 .card-foot .src { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
 .heat { display: flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 700; flex: none; }
@@ -210,6 +217,16 @@ h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03
 .footer strong { color: var(--text); letter-spacing: 0.14em; margin-right: 14px; font-size: 12px; }
 .footer-right { display: flex; align-items: center; gap: 9px; }
 .link-btn { background: none; border: 0; color: var(--accent-2); font: inherit; text-decoration: underline; padding: 0; }
+.connect { display: flex; align-items: center; gap: 10px; }
+.connect-label { font: 700 9px var(--mono); letter-spacing: 0.14em; color: var(--muted); }
+.connect-links { display: flex; align-items: center; gap: 6px; }
+.connect-link { display: grid; place-items: center; min-width: 29px; height: 29px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft-bg); color: var(--text-soft); font: 700 9.5px var(--mono); letter-spacing: 0.04em; transition: 0.2s; }
+a.connect-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.connect-link.pending { opacity: 0.55; cursor: default; border-style: dashed; }
+
+/* Technology page: a slightly cooler accent, still subtle. */
+.tech-page { --accent: #4aa8d8; --accent-2: #42cfd8; --accent-line: rgba(74,168,216,0.5); --accent-border: rgba(74,168,216,0.35); --tint: rgba(74,168,216,0.09); --glow-one: #2b7fb8; }
+html[data-theme="light"] .tech-page { --accent: #1c76a8; --accent-line: rgba(28,118,168,0.4); --accent-border: rgba(28,118,168,0.25); --tint: rgba(28,118,168,0.07); --glow-one: #9ed0ea; }
 
 /* Arabic RTL */
 html[lang="ar"] body { font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif; }
@@ -232,6 +249,9 @@ html[lang="ar"] .read-link { flex-direction: row; }
   .brand-text small { display: none; }
   .topbar-right { gap: 10px; }
   .status { display: none; }
+  .page-nav { order: 3; width: 100%; justify-content: center; }
+  .page-link { padding: 6px 11px; font-size: 11px; }
+  .connect { width: 100%; }
   .lead { grid-template-columns: 1fr; }
   .lead-visual { min-height: 190px; }
   .lead-visual::after { background: linear-gradient(0deg, var(--panel-solid), transparent 70%); }

@@ -13,11 +13,13 @@ Both are free. Your computer can be off.
 - Update workflow: `Update world news`, every 10 minutes.
   Verified with a manual run: completed successfully in 31 seconds.
   Updates are committed by `github-actions[bot]`.
+- Two live pages: `/` (world) and `/tech.html` (24 world technology stories).
 - Tested live: 60 stories, 12 sources, 61 images loaded, 0 browser errors.
 - Language coverage: 60/60 headlines in EN, RU and AR; RTL and light theme work.
-- `index.html` loads `style.css?v=3`, `app.js?v=3` and `data/news.js?v=3`.
-  Bump that number when changing front-end code so browsers pick it up without
-  a manual cache clear.
+- Every card now has a one-line summary from the publisher's RSS description.
+- Pages load `style.css?v=6`, `app.js?v=6` and their data file with the same
+  version tag. Bump that number when changing front-end code so browsers pick
+  it up without a manual cache clear.
 
 ## Cost and limits
 
@@ -29,15 +31,15 @@ Both are free. Your computer can be off.
 - In a public repo, scheduled workflows pause after 60 days of no activity.
   Our own news commits count as activity, so this stays active.
 - MyMemory translation uses GitHub's shared IP. Headlines are translated in
-  batches, so all 60 stories get EN/RU/AR titles (verified). If the free quota
-  is exhausted on a run, cached and native headlines are used and the rest
-  fill in on later runs.
+  batches. If the free daily quota is exhausted, the script stops politely and
+  keeps the last fully translated stories, so RU/AR cards never drop back to
+  English. Normal translation resumes automatically the next day.
 
 ## How it works
 
 - `.github/workflows/update-news.yml` runs every 10 minutes.
 - It runs `fetch_news.py`, then commits `data/news.json`, `data/news.js`,
-  `data/images/` and `data/translations.db`.
+  `data/tech.json`, `data/tech.js`, `data/images/` and `data/translations.db`.
 - GitHub Pages publishes the updated files automatically.
 - The page in your browser refreshes itself every minute.
 

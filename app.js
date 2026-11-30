@@ -6,6 +6,9 @@ const I18N = {
     ticker: 'BREAKING', eyebrow: 'INDEPENDENT NEWS AGGREGATOR · AUTO UPDATED',
     hero_title: 'The important things,<br>as they happen.',
     hero_sub: 'World headlines, scored by importance and refreshed every few minutes. No account. No clicking.',
+    nav_world: 'World news', nav_tech: 'Technology',
+    tech_hero: 'Technology,<br>as it happens.',
+    tech_sub: 'Every important tech story from around the world — AI, chips, space, cyber and science. Updated automatically.',
     stories: 'STORIES', sources: 'SOURCES', last_update: 'LAST UPDATE',
     all: 'All', world: 'World', war: 'Conflict', economy: 'Economy', tech: 'Tech',
     politics: 'Politics', climate: 'Climate', society: 'Society',
@@ -13,7 +16,7 @@ const I18N = {
     no_results: 'Nothing found. Try another search.', read: 'Read full story',
     top: 'TOP STORY', source: 'SOURCE', translated: 'Auto-translated',
     footer_note: 'From BBC, CNN, NYT, Guardian, Al Jazeera, TASS, RT, UN and more. Translations are automatic.',
-    auto_on: 'Auto-update is on', refresh: 'Refresh now',
+    auto_on: 'Auto-update is on', refresh: 'Refresh now', connect: 'CONNECT WITH ME',
     theme_light: 'Switch to light theme', theme_dark: 'Switch to dark theme',
     just: 'just now', min: 'm ago', hour: 'h ago', day: 'd ago',
     cat: { world: 'WORLD', war: 'CONFLICT', economy: 'ECONOMY', tech: 'TECH', politics: 'POLITICS', climate: 'CLIMATE', society: 'SOCIETY' }
@@ -23,6 +26,9 @@ const I18N = {
     ticker: 'СРОЧНО', eyebrow: 'НЕЗАВИСИМЫЙ АГРЕГАТОР НОВОСТЕЙ · АВТООБНОВЛЕНИЕ',
     hero_title: 'Главное,<br>в момент события.',
     hero_sub: 'Мировые заголовки с оценкой важности и обновлением каждые несколько минут. Без регистрации и нажатий.',
+    nav_world: 'Мировые новости', nav_tech: 'Технологии',
+    tech_hero: 'Технологии,<br>в момент события.',
+    tech_sub: 'Все важные технологические новости мира — ИИ, чипы, космос, кибербезопасность и наука. Обновляется автоматически.',
     stories: 'НОВОСТЕЙ', sources: 'ИСТОЧНИКОВ', last_update: 'ОБНОВЛЕНО',
     all: 'Все', world: 'Мир', war: 'Конфликты', economy: 'Экономика', tech: 'Технологии',
     politics: 'Политика', climate: 'Климат', society: 'Общество',
@@ -30,7 +36,7 @@ const I18N = {
     no_results: 'Ничего не найдено. Попробуйте другой запрос.', read: 'Читать полностью',
     top: 'ГЛАВНАЯ ТЕМА', source: 'ИСТОЧНИК', translated: 'Автоперевод',
     footer_note: 'BBC, CNN, NYT, Guardian, Al Jazeera, ТАСС, RT, ООН и другие. Перевод автоматический.',
-    auto_on: 'Автообновление включено', refresh: 'Обновить сейчас',
+    auto_on: 'Автообновление включено', refresh: 'Обновить сейчас', connect: 'СВЯЗАТЬСЯ СО МНОЙ',
     theme_light: 'Переключить на светлую тему', theme_dark: 'Переключить на тёмную тему',
     just: 'только что', min: 'мин назад', hour: 'ч назад', day: 'дн назад',
     cat: { world: 'МИР', war: 'КОНФЛИКТ', economy: 'ЭКОНОМИКА', tech: 'ТЕХНОЛОГИИ', politics: 'ПОЛИТИКА', climate: 'КЛИМАТ', society: 'ОБЩЕСТВО' }
@@ -40,6 +46,9 @@ const I18N = {
     ticker: 'عاجل', eyebrow: 'مجمع أخبار مستقل · تحديث تلقائي',
     hero_title: 'المهمّ،<br>لحظة حدوثه.',
     hero_sub: 'عناوين عالمية مُصنّفة حسب الأهمية، تتجدد كل دقائق. بلا تسجيل أو ضغطات.',
+    nav_world: 'أخبار العالم', nav_tech: 'التقنية',
+    tech_hero: 'التقنية،<br>لحظة حدوثها.',
+    tech_sub: 'كل الأخبار التقنية المهمة حول العالم — الذكاء الاصطناعي، الرقائق، الفضاء، الأمن السيبراني والعلوم. تتجدد تلقائياً.',
     stories: 'الأخبار', sources: 'المصادر', last_update: 'آخر تحديث',
     all: 'الكل', world: 'العالم', war: 'الصراعات', economy: 'الاقتصاد', tech: 'التقنية',
     politics: 'السياسة', climate: 'المناخ', society: 'المجتمع',
@@ -47,7 +56,7 @@ const I18N = {
     no_results: 'لا توجد نتائج. جرّب بحثاً آخر.', read: 'اقرأ الخبر كاملاً',
     top: 'الخبر الرئيسي', source: 'المصدر', translated: 'ترجمة آلية',
     footer_note: 'من بي بي سي وسي إن إن ونيويورك تايمز والجزيرة وروسيا اليوم والأمم المتحدة وغيرها. الترجمة آلية.',
-    auto_on: 'التحديث التلقائي مفعّل', refresh: 'تحديث الآن',
+    auto_on: 'التحديث التلقائي مفعّل', refresh: 'تحديث الآن', connect: 'تواصل معي',
     theme_light: 'التبديل إلى الوضع الفاتح', theme_dark: 'التبديل إلى الوضع الداكن',
     just: 'الآن', min: 'د مضت', hour: 'س مضت', day: 'ي مضت',
     cat: { world: 'العالم', war: 'صراع', economy: 'اقتصاد', tech: 'تقنية', politics: 'سياسة', climate: 'مناخ', society: 'مجتمع' }
@@ -55,8 +64,18 @@ const I18N = {
 };
 
 const CATEGORIES = ['all', 'world', 'war', 'economy', 'tech', 'politics', 'climate', 'society'];
+
+// One place to manage the owner's links. Empty URL = shown as a harmless chip
+// until the real address is added (no broken links, no dead clicks).
+const CONNECT_LINKS = [
+  { key: 'instagram', label: 'Instagram', short: 'IG', url: '' },
+  { key: 'tiktok', label: 'TikTok', short: 'TT', url: '' },
+  { key: 'youtube', label: 'YouTube', short: 'YT', url: '' },
+  { key: 'greenfrog', label: 'Green Frog app', short: 'GF', url: '' },
+];
 let lang = localStorage.getItem('wp-lang') || 'en';
-let currentFilter = 'all';
+const TECH_PAGE = document.body.dataset.page === 'tech';
+let currentFilter = TECH_PAGE ? 'tech' : 'all';
 let currentSort = 'score';
 let searchTerm = '';
 let articles = [];
@@ -72,6 +91,11 @@ const safeUrl = (url) => /^https?:\/\//i.test(url || '') ? url : '#';
 const safeImage = (url) => (/^https?:\/\//i.test(url || '') || /^data\/images\//i.test(url || '')) ? url : '';
 const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
 const titleOf = (a) => (lang === 'ru' && a.title_ru) || (lang === 'ar' && a.title_ar) || a.title;
+const summaryOf = (a) => {
+  const value = (lang === 'ru' && a.summary_ru) || (lang === 'ar' && a.summary_ar) || (lang === 'en' && a.summary_en) || a.summary;
+  if (value) return value;
+  return lang === 'ar' ? `تقرير من ${a.domain}` : lang === 'ru' ? `Материал от ${a.domain}` : `Report from ${a.domain}`;
+};
 
 const SUN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"></path></svg>';
 const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>';
@@ -96,11 +120,11 @@ function setLang(next) {
   document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
   relativeFormatter = null;
   applyTheme(theme);
-  document.title = `${t('brand')} — ${t('brand_sub')}`;
+  document.title = TECH_PAGE ? `${t('nav_tech')} — ${t('brand')}` : `${t('brand')} — ${t('brand_sub')}`;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const value = t(el.dataset.i18n);
-    if (el.dataset.i18n === 'hero_title' || el.dataset.i18n === 'hero_sub') el.innerHTML = value;
+    if (['hero_title', 'hero_sub', 'tech_hero'].includes(el.dataset.i18n)) el.innerHTML = value;
     else el.textContent = value;
   });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
@@ -141,7 +165,7 @@ function visibleArticles() {
   const term = searchTerm.trim().toLowerCase();
   return articles
     .filter((a) => currentFilter === 'all' || a.category === currentFilter)
-    .filter((a) => !term || [a.title, a.title_ru, a.title_ar, a.domain].some((v) => (v || '').toLowerCase().includes(term)))
+    .filter((a) => !term || [a.title, a.title_ru, a.title_ar, a.summary, a.summary_ru, a.summary_ar, a.domain].some((v) => (v || '').toLowerCase().includes(term)))
     .sort((a, b) => currentSort === 'date' ? b.date.localeCompare(a.date) : b.score - a.score || b.date.localeCompare(a.date));
 }
 
@@ -161,7 +185,8 @@ function renderLead() {
     <div class="lead-body">
       <span class="badge"><span class="live-dot"></span>${escapeHtml(t('top'))}</span>
       <h2>${escapeHtml(titleOf(a))}</h2>
-      <p>${escapeHtml(a.domain)} · ${escapeHtml(relativeTime(a.date))} · ${escapeHtml(a.country || t('world'))}</p>
+      <p class="lead-summary">${escapeHtml(summaryOf(a))}</p>
+      <p class="lead-meta">${escapeHtml(a.domain)} · ${escapeHtml(relativeTime(a.date))} · ${escapeHtml(a.country || t('world'))}</p>
       <div class="lead-foot">
         <a class="read-link" href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('read'))} <span aria-hidden="true">↗</span></a>
         <span class="score-pill">${escapeHtml(t('sort_importance'))}: ${a.score}</span>
@@ -187,12 +212,16 @@ function renderFilters() {
 function renderCards() {
   const list = visibleArticles();
   $('#empty').classList.toggle('hidden', list.length > 0);
-  $('#grid').innerHTML = list.map((a) => `
+  $('#grid').innerHTML = list.map((a) => {
+    const missing = lang !== 'en' && !a[`title_${lang}`];
+    const chip = missing ? `<span class="original-chip">${escapeHtml((a.language || 'en').toUpperCase())}</span>` : '';
+    return `
     <article class="card">
       <a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(titleOf(a))}">
         ${media(a, 'card-media')}
         <div class="card-body">
-          <h3>${escapeHtml(titleOf(a))}</h3>
+          <h3>${chip}${escapeHtml(titleOf(a))}</h3>
+          <p class="card-summary">${escapeHtml(summaryOf(a))}</p>
           <div class="card-foot">
             <span class="src">${escapeHtml(t('source'))}: ${escapeHtml(a.domain)}</span>
             <span class="heat"><span class="heat-bar"><span style="width:${a.score}%"></span></span>${a.score}</span>
@@ -200,13 +229,24 @@ function renderCards() {
           <div class="card-foot" style="margin-top:7px"><span>${escapeHtml(relativeTime(a.date))}</span><span>${a.sources > 1 ? '×' + a.sources : ''}</span></div>
         </div>
       </a>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 }
 
 function renderStats() {
   $('#stat-stories').textContent = articles.length || '—';
   $('#stat-sources').textContent = new Set(articles.map((a) => a.domain)).size || '—';
   $('#stat-updated').textContent = formatClock(lastUpdated);
+}
+
+function renderConnect() {
+  const box = $('#connect-links');
+  if (!box) return;
+  box.innerHTML = CONNECT_LINKS.map((link) => {
+    const safe = /^https?:\/\//i.test(link.url) ? link.url : '';
+    if (!safe) return `<span class="connect-link pending" title="${escapeHtml(link.label)}">${escapeHtml(link.short)}</span>`;
+    return `<a class="connect-link" href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(link.label)}" title="${escapeHtml(link.label)}">${escapeHtml(link.short)}</a>`;
+  }).join('');
 }
 
 function render() {
@@ -216,20 +256,22 @@ function render() {
   renderTicker();
   renderCards();
   renderStats();
+  renderConnect();
 }
 
 function setLangStringsOnly() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const value = t(el.dataset.i18n);
-    if (el.dataset.i18n === 'hero_title' || el.dataset.i18n === 'hero_sub') el.innerHTML = value;
+    if (['hero_title', 'hero_sub', 'tech_hero'].includes(el.dataset.i18n)) el.innerHTML = value;
     else el.textContent = value;
   });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
-  document.title = `${t('brand')} — ${t('brand_sub')}`;
+  document.title = TECH_PAGE ? `${t('nav_tech')} — ${t('brand')}` : `${t('brand')} — ${t('brand_sub')}`;
 }
 
 async function loadNews(force = false) {
-  const url = `data/news.json${force ? '?t=' + Date.now() : ''}`;
+  const file = TECH_PAGE ? 'data/tech.json' : 'data/news.json';
+  const url = `${file}${force ? '?t=' + Date.now() : ''}`;
   try {
     const response = await fetch(url, { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -240,9 +282,10 @@ async function loadNews(force = false) {
       render();
     }
   } catch (err) {
-    if (window.NEWS_DATA && !articles.length) {
-      lastUpdated = window.NEWS_DATA.updated_at;
-      articles = window.NEWS_DATA.articles || [];
+    const inline = TECH_PAGE ? window.TECH_DATA : window.NEWS_DATA;
+    if (inline && !articles.length) {
+      lastUpdated = inline.updated_at;
+      articles = inline.articles || [];
       render();
     }
     console.warn('News load failed (showing cached copy):', err);
@@ -250,6 +293,10 @@ async function loadNews(force = false) {
 }
 
 function init() {
+  if (TECH_PAGE) {
+    $('#filters').classList.add('hidden');
+    document.body.classList.add('tech-page');
+  }
   document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
   $('#theme-toggle').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
   $('#search').addEventListener('input', (event) => { searchTerm = event.target.value; renderCards(); });

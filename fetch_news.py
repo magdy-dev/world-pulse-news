@@ -35,6 +35,8 @@ DATA_DIR = os.path.join(BASE, "data")
 IMG_DIR = os.path.join(DATA_DIR, "images")
 DATA_FILE = os.path.join(DATA_DIR, "news.json")
 JS_FILE = os.path.join(DATA_DIR, "news.js")
+TECH_FILE = os.path.join(DATA_DIR, "tech.json")
+TECH_JS_FILE = os.path.join(DATA_DIR, "tech.js")
 DB_FILE = os.path.join(DATA_DIR, "translations.db")
 LOG_FILE = os.path.join(DATA_DIR, "fetch.log")
 
@@ -65,7 +67,11 @@ FEEDS = [
 
 MAX_ARTICLES = int(os.environ.get("NEWS_MAX_ARTICLES", "60"))
 TRANSLATE_COUNT = int(os.environ.get("NEWS_TRANSLATE_COUNT", "40"))
+SUMMARY_TRANSLATE_COUNT = int(os.environ.get("NEWS_SUMMARY_TRANSLATE_COUNT", "12"))
 IMAGE_COUNT = int(os.environ.get("NEWS_IMAGE_COUNT", "20"))
+MIN_TECH = int(os.environ.get("NEWS_MIN_TECH", "12"))
+TECH_COUNT = int(os.environ.get("NEWS_TECH_COUNT", "24"))
+TECH_IMAGES = int(os.environ.get("NEWS_TECH_IMAGES", "8"))
 FETCH_MINUTES = int(os.environ.get("NEWS_FETCH_MINUTES", "10"))
 
 CATEGORIES = [
@@ -163,6 +169,23 @@ def first_image(item):
     return ""
 
 
+def first_summary(item, title="", source=""):
+    """A short, plain-text one-line summary taken from the RSS description."""
+    raw = item.findtext("description") or ""
+    if not raw:
+        raw = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
+    text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    text = clean(html.unescape(text))
+    text = re.sub(r"^(?:read more|continue reading|full story)\s*[:\-–]\s*", "", text, flags=re.I)
+    if len(text) > 150:
+        cut = text[:150].rsplit(" ", 1)[0]
+        text = cut.rstrip(" ,;:") + "…"
+    if not text or text.lower() == title.lower():
+        text = f"Report from {source}."
+    return text[:180]
+
+
 def parse_rss(name, url, lang, default_category):
     root = ET.fromstring(get_text(url))
     result = []
@@ -179,6 +202,7 @@ def parse_rss(name, url, lang, default_category):
             domain = urllib.parse.urlparse(link).netloc.replace("www.", "")
         result.append({
             "title": title, "url": link, "source": source or name, "domain": domain,
+            "summary": first_summary(item, title, source or name),
             "date": parse_date(item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date")),
             "lang": lang, "default_category": default_category,
             "image_url": first_image(item), "country": {"en": "World", "ru": "Russia", "ar": "Arab world"}[lang],
@@ -211,9 +235,21 @@ def score_article(article, source_counts):
     return max(1, min(score, 100))
 
 
+def keyword_hit(lower, word):
+    # Short words like "ai" must not match inside "Spain" or "said".
+    if word.isascii():
+        return re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", lower) is not None
+    return word in lower
+
+
 def categorize(article):
     lower = article["title"].lower()
-    counts = [(sum(1 for word in words if word in lower), name) for name, words in CATEGORIES]
+    counts = []
+    for name, words in CATEGORIES:
+        hits = sum(1 for word in words if keyword_hit(lower, word))
+        if article.get("default_category") == name:
+            hits += 2  # tech/business feeds are strong signals
+        counts.append((hits, name))
     best_count, best_name = max(counts)
     return best_name if best_count else article["default_category"]
 
@@ -305,9 +341,17 @@ def translate_batch(texts, source_lang, target_lang, conn, quota_done, limit=Non
                     conn.execute("INSERT OR REPLACE INTO t VALUES (?,?,?,?,?)",
                                  (source, source_lang, target_lang, target, int(time.time())))
             conn.commit()
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                # Free API rate limit: stop this run politely, keep the cache,
+                # and let the next scheduled run fill the gaps.
+                quota_done[0] = True
+                log("  MyMemory rate limit (429) — stopping translation this run; cached data keeps the site working.")
+                break
+            log(f"  translation error ({source_lang}->{target_lang}): {str(exc)[:100]}")
         except Exception as exc:
             log(f"  translation error ({source_lang}->{target_lang}): {str(exc)[:100]}")
-        time.sleep(0.3)
+        time.sleep(1.2)
     return results
 
 
@@ -423,6 +467,10 @@ def main():
                 "title_en": title if item["lang"] == "en" else "",
                 "title_ru": title if item["lang"] == "ru" else "",
                 "title_ar": title if item["lang"] == "ar" else "",
+                "summary": item.get("summary", ""),
+                "summary_en": item.get("summary", "") if item["lang"] == "en" else "",
+                "summary_ru": item.get("summary", "") if item["lang"] == "ru" else "",
+                "summary_ar": item.get("summary", "") if item["lang"] == "ar" else "",
                 "url": item["url"],
                 "image": "",
                 "image_url": item["image_url"],
@@ -436,7 +484,49 @@ def main():
                 "sources": source_counts.get(key, 1),
             }
 
-    articles = sorted(best.values(), key=lambda a: (a["score"], a["date"]), reverse=True)[:MAX_ARTICLES]
+    ranked = sorted(best.values(), key=lambda a: (a["score"], a["date"]), reverse=True)
+    articles = ranked[:MAX_ARTICLES]
+
+    # Remember the last fully-translated dataset. If the free translation
+    # quota is exhausted, incomplete new stories are swapped for older ones
+    # that already have EN/RU/AR — the site never shows untranslated cards.
+    previous_articles = []
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, encoding="utf-8") as f:
+                previous_articles = json.load(f).get("articles", [])
+        except Exception:
+            previous_articles = []
+    raw_summaries = {item["url"]: item.get("summary", "") for item in raw}
+
+    def default_from_source(source):
+        name = (source or "").lower()
+        if "tech" in name or "science" in name:
+            return "tech"
+        if "business" in name or "cnbc" in name or "kommersant" in name:
+            return "economy"
+        return "world"
+
+    prev_pool = []
+    for old in previous_articles:
+        if not all(old.get(f"title_{x}") for x in ("en", "ru", "ar")):
+            continue
+        item = dict(old)
+        item["default_category"] = default_from_source(item.get("source", ""))
+        item["language"] = item.get("language", "en")
+        item["category"] = categorize(item)
+        prev_pool.append(item)
+
+    # Keep the technology page useful: guarantee a minimum number of tech stories.
+    have_tech = sum(1 for a in articles if a["category"] == "tech")
+    if have_tech < MIN_TECH:
+        chosen = {a["url"] for a in articles}
+        extra = [a for a in ranked if a["category"] == "tech" and a["url"] not in chosen][:MIN_TECH - have_tech]
+        articles = sorted(articles + extra, key=lambda a: (a["score"], a["date"]), reverse=True)[:MAX_ARTICLES]
+
+    def complete(article):
+        return all(article.get(f"title_{x}") for x in ("en", "ru", "ar"))
+
     for index, article in enumerate(articles):
         article["id"] = hashlib.md5(article["url"].encode("utf-8")).hexdigest()[:12]
 
@@ -462,13 +552,73 @@ def main():
                 article[f"title_{target}"] = mapping[article["title"]]
                 translated += 1
 
+    # One-line summaries get the same free batched translation as headlines.
+    summary_pairs = {}
+    for article in articles:
+        src = article["language"]
+        text = article.get("summary") or ""
+        if len(text) < 15 or len(text) > 380:
+            continue
+        for target in ("en", "ru", "ar"):
+            if target == src or article[f"summary_{target}"]:
+                continue
+            summary_pairs.setdefault((src, target), []).append(text)
+    for (src, target), texts in summary_pairs.items():
+        if quota_done[0]:
+            break
+        mapping = translate_batch(texts, src, target, conn, quota_done, limit=SUMMARY_TRANSLATE_COUNT)
+        for article in articles:
+            text = article.get("summary") or ""
+            if article["language"] == src and text in mapping and not article[f"summary_{target}"]:
+                article[f"summary_{target}"] = mapping[text]
+
+    # Quota exhausted or a new story has no translation yet: keep the last
+    # known good, fully translated story instead of showing an English card
+    # in the Arabic/Russian layout.
+    prev_by_url = {a.get("url"): a for a in prev_pool if a.get("url")}
+    used_urls = {a["url"] for a in articles}
+    spare = [a for a in prev_pool if a.get("url") not in used_urls]
+    spare_at = 0
+    for i, article in enumerate(articles):
+        if complete(article):
+            continue
+        old = prev_by_url.get(article.get("url"))
+        if old:
+            for lang_code in ("en", "ru", "ar"):
+                key = f"title_{lang_code}"
+                if not article.get(key) and old.get(key):
+                    article[key] = old[key]
+            for key in ("summary_en", "summary_ru", "summary_ar"):
+                if not article.get(key) and old.get(key) and old.get("summary") == article.get("summary"):
+                    article[key] = old[key]
+        if complete(article):
+            continue
+        while spare_at < len(spare) and not complete(spare[spare_at]):
+            spare_at += 1
+        if spare_at < len(spare):
+            replacement = spare[spare_at]
+            spare_at += 1
+            text = raw_summaries.get(replacement.get("url", "")) or f"Report from {replacement.get('source', '')}."
+            native = replacement.get("language", "en")
+            replacement["summary"] = text
+            replacement["summary_en"] = text if native == "en" else ""
+            replacement["summary_ru"] = text if native == "ru" else ""
+            replacement["summary_ar"] = text if native == "ar" else ""
+            replacement["image_url"] = ""
+            replacement["id"] = hashlib.md5(replacement["url"].encode("utf-8")).hexdigest()[:12]
+            articles[i] = replacement
+
     # Download images locally so photos work every time, even offline.
     saved = 0
     for article in articles[:IMAGE_COUNT]:
-        article["image"] = save_image(article["id"], article["image_url"])
-        if article["image"]:
-            saved += 1
-        del article["image_url"]
+        existing = article.get("image") or ""
+        if existing and os.path.exists(os.path.join(BASE, existing)):
+            saved += 1  # story reused from the previous dataset, image already local
+        else:
+            article["image"] = save_image(article["id"], article.get("image_url", ""))
+            if article["image"]:
+                saved += 1
+        article.pop("image_url", None)
     for article in articles[IMAGE_COUNT:]:
         article.pop("image_url", None)
     for article in articles:
@@ -493,6 +643,77 @@ def main():
         json.dump(payload, f, ensure_ascii=False)
         f.write(";\n")
     os.replace(js_temp, JS_FILE)
+
+    # Separate technology dataset: all tech stories from the feeds, not just
+    # the top 60 world headlines. This powers tech.html.
+    promo_titles = {"tech now", "tech life", "tech daily", "technology"}
+    tech_items = [it for it in raw
+                  if (it["default_category"] == "tech" or categorize(it) == "tech")
+                  and len(it["title"]) >= 20 and it["title"].strip().lower() not in promo_titles]
+    tech_best = {}
+    for item in tech_items:
+        key = story_key(item["title"])
+        current = tech_best.get(key)
+        if current is None or score_article(item, source_counts) > score_article(current, source_counts):
+            tech_best[key] = item
+    tech_ranked = sorted(tech_best.values(),
+                         key=lambda it: (score_article(it, source_counts), it["date"]), reverse=True)[:TECH_COUNT]
+    tech_articles = []
+    for index, item in enumerate(tech_ranked):
+        native = item["lang"]
+        summary = item.get("summary", "")
+        article_id = hashlib.md5(item["url"].encode("utf-8")).hexdigest()[:12]
+        art = {
+            "title": item["title"],
+            "title_en": item["title"] if native == "en" else "",
+            "title_ru": item["title"] if native == "ru" else "",
+            "title_ar": item["title"] if native == "ar" else "",
+            "summary": summary,
+            "summary_en": summary if native == "en" else "",
+            "summary_ru": summary if native == "ru" else "",
+            "summary_ar": summary if native == "ar" else "",
+            "url": item["url"],
+            "image": "",
+            "domain": item["domain"] or item["source"],
+            "source": item["source"],
+            "country": item["country"],
+            "language": native,
+            "date": item["date"],
+            "category": "tech",
+            "score": score_article(item, source_counts),
+            "sources": source_counts.get(story_key(item["title"]), 1),
+            "id": article_id,
+        }
+        for target in ("en", "ru", "ar"):
+            if target == native:
+                continue
+            got = cached_translation(item["title"], native, target, conn)
+            if got:
+                art[f"title_{target}"] = got
+            elif summary:
+                got_summary = cached_translation(summary, native, target, conn)
+                if got_summary:
+                    art[f"summary_{target}"] = got_summary
+        art["image"] = save_image(article_id, item["image_url"]) if index < TECH_IMAGES else ""
+        if not art["image"]:
+            art["image"] = "data/images/placeholder_tech.svg"
+        tech_articles.append(art)
+
+    tech_payload = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "Technology RSS feeds",
+        "count": len(tech_articles),
+        "articles": tech_articles,
+    }
+    for path, inline in ((TECH_FILE, False), (TECH_JS_FILE, True)):
+        temp = path + ".tmp"
+        with open(temp, "w", encoding="utf-8") as f:
+            if inline:
+                f.write("window.TECH_DATA = ")
+            json.dump(tech_payload, f, ensure_ascii=False, indent=None if inline else 2)
+            if inline:
+                f.write(";\n")
+        os.replace(temp, path)
 
     conn.close()
     log(f"Done: {len(articles)} stories, {saved} local images, {translated} translations ({errors} feed errors).")
