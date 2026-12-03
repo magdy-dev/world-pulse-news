@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green Frog Kids — links</title>
+  <meta name="description" content="Free English and coding games for kids, plus all Green Frog Kids links.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #effaf2;
+      --card: #ffffff;
+      --ink: #173a2a;
+      --muted: #4e6b5c;
+      --green: #1f8a4c;
+      --green-dark: #146337;
+      --line: #d5ecdc;
+      --shadow: 0 14px 40px rgba(22, 90, 53, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      background:
+        radial-gradient(circle at 10% 0%, #d8f3e1 0, transparent 34rem),
+        radial-gradient(circle at 100% 100%, #dff5e8 0, transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100%, 680px);
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 16px 0 24px;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 12px;
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      font-size: 40px;
+      transform: rotate(-4deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .tag {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .note p { margin: 0 0 14px; }
+    .note p:last-child { margin-bottom: 0; }
+
+    .wave {
+      display: inline-block;
+      font-size: 24px;
+      vertical-align: -2px;
+    }
+
+    .links {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfffc;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+      transform: translateY(-1px);
+      border-color: #9dd7b0;
+      background: #f3fcf6;
+      outline: none;
+    }
+
+    .link .icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #e6f7ec;
+      font-size: 22px;
+    }
+
+    .link strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .link small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .link.app {
+      border-color: #b8e4c7;
+      background: linear-gradient(135deg, #f0fff5, #e4f8eb);
+    }
+
+    .link.app .icon { background: #c9f0d6; }
+
+    footer {
+      padding: 22px 8px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo" aria-hidden="true">🐸</div>
+      <h1>Green Frog Kids</h1>
+      <p class="tag">Learning English + coding through play</p>
+    </header>
+
+    <section class="card note" aria-label="A note for parents and friends">
+      <p><strong>Hi friends! <span class="wave" aria-hidden="true">👋</span></strong></p>
+      <p>If you have kids who want to start learning English — or play games that teach programming — I made free, simple games for that. Short lessons, no sign-up, and only 10 minutes a day to begin. Small steps grow big skills. 🌱</p>
+      <p>Please share this with any parent who wants a gentle, fun start for their child.</p>
+    </section>
+
+    <nav class="links" aria-label="All Green Frog Kids links">
+      <a class="link app" href="https://green-frog-kids.pages.dev">
+        <span class="icon" aria-hidden="true">🐸</span>
+        <span>
+          <strong>Play the free app</strong>
+          <small>green-frog-kids.pages.dev · Green Frog Kids — learn coding with fun</small>
+        </span>
+      </a>
+
+      <a class="link" href="https://www.youtube.com/@greenfrogkidsapp">
+        <span class="icon" aria-hidden="true">▶️</span>
+        <span>
+          <strong>YouTube</strong>
+          <small>@greenfrogkidsapp</small>
+        </span>
+      </a>
+
+      <a class="link" href="https://www.instagram.com/greenfrogkidsapp/">
+        <span class="icon" aria-hidden="true">📸</span>
+        <span>
+          <strong>Instagram</strong>
+          <small>@greenfrogkidsapp</small>
+        </span>
+      </a>
+
+      <a class="link" href="https://www.tiktok.com/@greenfrogkidsapp">
+        <span class="icon" aria-hidden="true">🎵</span>
+        <span>
+          <strong>TikTok</strong>
+          <small>@greenfrogkidsapp</small>
+        </span>
+      </a>
+
+      <a class="link" href="https://magdy-dev.github.io/world-pulse-news/?reset=1796029726909">
+        <span class="icon" aria-hidden="true">📰</span>
+        <span>
+          <strong>World news</strong>
+          <small>World Pulse — news in English, Russian and Arabic</small>
+        </span>
+      </a>
+
+      <a class="link" href="https://t.me/abc_1_23">
+        <span class="icon" aria-hidden="true">💬</span>
+        <span>
+          <strong>Message me on Telegram</strong>
+          <small>@abc_1_23</small>
+        </span>
+      </a>
+    </nav>
+
+    <footer>
+      Free coding games for kids. Learn sequences, loops, conditions, variables, events and functions with cute animal friends.
+    </footer>
+  </main>
+</body>
+</html>
