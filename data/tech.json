@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:40:11.802199+00:00",
+  "updated_at": "2026-12-19T19:20:49.598737+00:00",
   "source": "Technology RSS feeds",
   "count": 24,
   "articles": [
@@ -48,8 +48,8 @@
     {
       "title": "Why is the world fighting over AI chips?",
       "title_en": "Why is the world fighting over AI chips?",
-      "title_ru": "",
-      "title_ar": "",
+      "title_ru": "Почему мир борется за чипы для ИИ?",
+      "title_ar": "لماذا يتصارع العالم على رقاقات الذكاء الاصطناعي؟",
       "summary": "Governments are stopping shipments of advanced computer chips at borders.",
       "summary_en": "Governments are stopping shipments of advanced computer chips at borders.",
       "summary_ru": "",
@@ -130,25 +130,25 @@
       "id": "ab69f1ba4367"
     },
     {
-      "title": "Honeybee semen contains a secret weapon against a deadly parasite",
-      "title_en": "Honeybee semen contains a secret weapon against a deadly parasite",
-      "title_ru": "Сперма медоносных пчел содержит секретное оружие против смертельно опасного паразита",
-      "title_ar": "سائل منوي لنحل العسل يحتوي على سلاح سري ضد طفيلي قاتل",
-      "summary": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies…",
-      "summary_en": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies…",
-      "summary_ru": "",
+      "title": "Трусова отметит победу на чемпионате России в компании подруг за чипсами",
+      "title_en": "",
+      "title_ru": "Трусова отметит победу на чемпионате России в компании подруг за чипсами",
+      "title_ar": "",
+      "summary": "Турнир проходит в Челябинске",
+      "summary_en": "",
+      "summary_ru": "Турнир проходит в Челябинске",
       "summary_ar": "",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
-      "image": "data/images/placeholder_tech.svg",
-      "domain": "sciencedaily.com",
-      "source": "ScienceDaily",
-      "country": "World",
-      "language": "en",
-      "date": "2026-12-19T04:11:40+00:00",
+      "url": "https://tass.ru/sport/28435695",
+      "image": "data/images/654a23222dfd.jpg",
+      "domain": "tass.ru",
+      "source": "TASS",
+      "country": "Russia",
+      "language": "ru",
+      "date": "2026-12-19T18:25:10+00:00",
       "category": "tech",
-      "score": 35,
+      "score": 36,
       "sources": 1,
-      "id": "dc9ea0385f37"
+      "id": "654a23222dfd"
     },
     {
       "title": "007 will return - James Bond game sequel revealed to be in the works",
@@ -214,6 +214,27 @@
       "id": "f7c1dfa7bec7"
     },
     {
+      "title": "Honeybee semen contains a secret weapon against a deadly parasite",
+      "title_en": "Honeybee semen contains a secret weapon against a deadly parasite",
+      "title_ru": "Сперма медоносных пчел содержит секретное оружие против смертельно опасного паразита",
+      "title_ar": "سائل منوي لنحل العسل يحتوي على سلاح سري ضد طفيلي قاتل",
+      "summary": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies…",
+      "summary_en": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies…",
+      "summary_ru": "",
+      "summary_ar": "",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
+      "image": "data/images/placeholder_tech.svg",
+      "domain": "sciencedaily.com",
+      "source": "ScienceDaily",
+      "country": "World",
+      "language": "en",
+      "date": "2026-12-19T04:11:40+00:00",
+      "category": "tech",
+      "score": 31,
+      "sources": 1,
+      "id": "dc9ea0385f37"
+    },
+    {
       "title": "TikTok fined €1.9bn and told to stop 'addictive features'",
       "title_en": "TikTok fined €1.9bn and told to stop 'addictive features'",
       "title_ru": "TikTok оштрафован на 1,9 млрд евро и получил предписание прекратить использование «функций, вызывающих зависимость»",
@@ -277,25 +298,25 @@
       "id": "5ecd336ed690"
     },
     {
-      "title": "Modelling agencies urge fashion brands to disclose use of AI-generated models",
-      "title_en": "Modelling agencies urge fashion brands to disclose use of AI-generated models",
+      "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
+      "title_en": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
       "title_ru": "",
       "title_ar": "",
-      "summary": "Models said to be worried for their futures as brands turn to the technology due to mounting cost pressures Leading modelling agencies say they are…",
-      "summary_en": "Models said to be worried for their futures as brands turn to the technology due to mounting cost pressures Leading modelling agencies say they are…",
+      "summary": "Organisations face a ‘very rough year’ due to emergence of AI systems that can direct attacks, industry experts say A wave of AI-enabled hacking…",
+      "summary_en": "Organisations face a ‘very rough year’ due to emergence of AI systems that can direct attacks, industry experts say A wave of AI-enabled hacking…",
       "summary_ru": "",
       "summary_ar": "",
-      "url": "https://www.theguardian.com/technology/2026/dec/19/modelling-agencies-fears-fashion-brands-ai-generated-models",
+      "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
       "image": "data/images/placeholder_tech.svg",
       "domain": "theguardian.com",
       "source": "Guardian",
       "country": "World",
       "language": "en",
-      "date": "2026-12-19T14:00:38+00:00",
+      "date": "2026-12-19T17:00:41+00:00",
       "category": "tech",
       "score": 30,
       "sources": 1,
-      "id": "2b8f293af4bf"
+      "id": "988605a64ec4"
     },
     {
       "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
@@ -485,27 +506,6 @@
       "score": 22,
       "sources": 1,
       "id": "889d6a013bc6"
-    },
-    {
-      "title": "Scientists reveal the hidden cost of losing weight too quickly",
-      "title_en": "Scientists reveal the hidden cost of losing weight too quickly",
-      "title_ru": "",
-      "title_ar": "",
-      "summary": "Losing weight too quickly could mean sacrificing more than just unwanted fat. Researchers discovered that protein accounted for more than twice the…",
-      "summary_en": "Losing weight too quickly could mean sacrificing more than just unwanted fat. Researchers discovered that protein accounted for more than twice the…",
-      "summary_ru": "",
-      "summary_ar": "",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261216074037.htm",
-      "image": "data/images/placeholder_tech.svg",
-      "domain": "sciencedaily.com",
-      "source": "ScienceDaily",
-      "country": "World",
-      "language": "en",
-      "date": "2026-12-18T13:09:37+00:00",
-      "category": "tech",
-      "score": 22,
-      "sources": 1,
-      "id": "b423607abd61"
     }
   ]
 }
