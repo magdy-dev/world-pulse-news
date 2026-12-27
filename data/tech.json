@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T22:43:38.115930+00:00",
+  "updated_at": "2026-12-27T01:58:36.083960+00:00",
   "source": "Technology RSS feeds",
   "count": 24,
   "articles": [
@@ -130,25 +130,25 @@
       "id": "648c95b8ff7f"
     },
     {
-      "title": "Глава NASA сообщил о подготовке плана создания космической академии",
+      "title": "Костюк призвала использовать технологии для сохранения исторической памяти",
       "title_en": "",
-      "title_ru": "Глава NASA сообщил о подготовке плана создания космической академии",
+      "title_ru": "Костюк призвала использовать технологии для сохранения исторической памяти",
       "title_ar": "",
-      "summary": "Президентская комиссия по созданию Космической академии США представила доклад с рекомендациями по её учреждению. Об этом сообщил глава NASA Джаред…",
+      "summary": "Цифровизация и искусственный интеллект должны помогать беречь историческое наследие России, чтобы молодёжь могла знакомиться с ним и ценить его…",
       "summary_en": "",
-      "summary_ru": "Президентская комиссия по созданию Космической академии США представила доклад с рекомендациями по её учреждению. Об этом сообщил глава NASA Джаред…",
+      "summary_ru": "Цифровизация и искусственный интеллект должны помогать беречь историческое наследие России, чтобы молодёжь могла знакомиться с ним и ценить его…",
       "summary_ar": "",
-      "url": "https://russiatoday.ru/world/news/1729224-ssha-nasa-kosmicheskaya-akademiya",
-      "image": "data/images/2c1e7cc17d9c.jpg",
+      "url": "https://russiatoday.ru/russia/news/1729260-kostyuk-ii-istoricheskaya-pamyat",
+      "image": "data/images/placeholder_tech.svg",
       "domain": "russiatoday.ru",
       "source": "RT Russian",
       "country": "Russia",
       "language": "ru",
-      "date": "2026-12-26T19:59:48+00:00",
+      "date": "2026-12-26T23:13:46+00:00",
       "category": "tech",
       "score": 35,
       "sources": 1,
-      "id": "2c1e7cc17d9c"
+      "id": "e65982ce9817"
     },
     {
       "title": "Western public opinion towards AI defined by distrust, survey finds",
@@ -214,25 +214,25 @@
       "id": "bd6770eefbf9"
     },
     {
-      "title": "Глава NASA представил Трампу план создания космической академии",
+      "title": "Глава NASA сообщил о подготовке плана создания космической академии",
       "title_en": "",
-      "title_ru": "Глава NASA представил Трампу план создания космической академии",
+      "title_ru": "Глава NASA сообщил о подготовке плана создания космической академии",
       "title_ar": "",
-      "summary": "Джаред Айзекман выразил уверенность в том, что в академии в будущем можно будет получить \"серьезное техническое образование\"",
+      "summary": "Президентская комиссия по созданию Космической академии США представила доклад с рекомендациями по её учреждению. Об этом сообщил глава NASA Джаред…",
       "summary_en": "",
-      "summary_ru": "Джаред Айзекман выразил уверенность в том, что в академии в будущем можно будет получить \"серьезное техническое образование\"",
+      "summary_ru": "Президентская комиссия по созданию Космической академии США представила доклад с рекомендациями по её учреждению. Об этом сообщил глава NASA Джаред…",
       "summary_ar": "",
-      "url": "https://tass.ru/mezhdunarodnaya-panorama/28456553",
+      "url": "https://russiatoday.ru/world/news/1729224-ssha-nasa-kosmicheskaya-akademiya",
       "image": "data/images/placeholder_tech.svg",
-      "domain": "tass.ru",
-      "source": "TASS",
+      "domain": "russiatoday.ru",
+      "source": "RT Russian",
       "country": "Russia",
       "language": "ru",
-      "date": "2026-12-26T18:59:36+00:00",
+      "date": "2026-12-26T19:59:48+00:00",
       "category": "tech",
-      "score": 32,
+      "score": 31,
       "sources": 1,
-      "id": "dbf98fb68c27"
+      "id": "2c1e7cc17d9c"
     },
     {
       "title": "Sale of Meta smart glasses banned in Netherlands",
@@ -382,27 +382,6 @@
       "id": "6e1ae722987d"
     },
     {
-      "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
-      "title_en": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
-      "title_ru": "",
-      "title_ar": "",
-      "summary": "Two astronauts floated outside for the urgent mission but could not disconnect one of four ammonia lines on the failing coolant pump.",
-      "summary_en": "Two astronauts floated outside for the urgent mission but could not disconnect one of four ammonia lines on the failing coolant pump.",
-      "summary_ru": "",
-      "summary_ar": "",
-      "url": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss",
-      "image": "data/images/placeholder_tech.svg",
-      "domain": "bbc.co.uk",
-      "source": "BBC World",
-      "country": "World",
-      "language": "en",
-      "date": "2026-12-24T20:54:43+00:00",
-      "category": "tech",
-      "score": 27,
-      "sources": 1,
-      "id": "cb25e152022b"
-    },
-    {
       "title": "China and EU criticise US move to restrict AI chip exports",
       "title_en": "China and EU criticise US move to restrict AI chip exports",
       "title_ru": "Китай и ЕС критикуют решение США ограничить экспорт чипов для ИИ",
@@ -506,6 +485,27 @@
       "score": 26,
       "sources": 1,
       "id": "be0822366dd2"
+    },
+    {
+      "title": "Honeybee semen contains a secret weapon against a deadly parasite",
+      "title_en": "Honeybee semen contains a secret weapon against a deadly parasite",
+      "title_ru": "Сперма медоносных пчел содержит секретное оружие против смертельно опасного паразита",
+      "title_ar": "سائل منوي لنحل العسل يحتوي على سلاح سري ضد طفيلي قاتل",
+      "summary": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies…",
+      "summary_en": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies…",
+      "summary_ru": "",
+      "summary_ar": "",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
+      "image": "data/images/placeholder_tech.svg",
+      "domain": "sciencedaily.com",
+      "source": "ScienceDaily",
+      "country": "World",
+      "language": "en",
+      "date": "2026-12-19T04:11:40+00:00",
+      "category": "tech",
+      "score": 25,
+      "sources": 1,
+      "id": "dc9ea0385f37"
     }
   ]
 }
